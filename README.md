@@ -1,10 +1,10 @@
 # idpf-templates
 
-Published project templates for [Praxis Hub Manager](https://github.com/rubrical-worker/px-manager) (PHM).
+Published project templates for Praxis Hub Manager (PHM).
 
 When you create a new IDPF project in PHM, you can start from a template instead of an empty project. A template fills in the project's charter, skill assignments, lock files, framework configuration and CI workflow, and runs the setup `/charter` would otherwise do at inception. The project then starts with its setup decisions already made.
 
-This repository holds only the published releases. Templates are authored, validated and published from [`rubrical-works/idpf-phm-project-templates`](https://github.com/rubrical-works/idpf-phm-project-templates).
+This repository holds only the published releases. Templates are authored, validated and published from a separate, private authoring repository, `rubrical-works/idpf-phm-project-templates`.
 
 ## Templates
 
@@ -37,7 +37,7 @@ Both are gzip-compressed JSON. The release notes list what changed in that relea
 2. It checks whether its cached catalog is current. If the release tag is unchanged, nothing is downloaded. Otherwise it downloads `tcat.json.gz` and compares its `contentHash` with the cached one.
 3. When you choose a template, PHM downloads the TMPL asset the catalog names and checks its SHA-256 against the catalog entry. It then writes the template's files into the new project. A template is used whole or not at all.
 
-The full contract is in [`docs/catalog-format.md`](https://github.com/rubrical-works/idpf-phm-project-templates/blob/main/docs/catalog-format.md), including the formats, freshness rules and the error codes a consumer reports. The template package format is in [`docs/template-format.md`](https://github.com/rubrical-works/idpf-phm-project-templates/blob/main/docs/template-format.md).
+The full contract is in [`docs/catalog-format.md`](https://github.com/rubrical-works/idpf-templates/blob/main/docs/catalog-format.md), including the formats, freshness rules and the error codes a consumer reports. The template package format is in [`docs/template-format.md`](https://github.com/rubrical-works/idpf-templates/blob/main/docs/template-format.md).
 
 ## Pre-release templates
 
@@ -45,4 +45,8 @@ Every release here is a production release; there is no separate pre-release cha
 
 ## Issues
 
-Report a problem with a template or the catalog in [`rubrical-works/idpf-phm-project-templates`](https://github.com/rubrical-works/idpf-phm-project-templates/issues). This README and the releases are written by each publish, so changes made here directly are overwritten.
+Report a problem with a template or the catalog in [this repository's issues](https://github.com/rubrical-works/idpf-templates/issues). This README, `LICENSE`, the two format docs under `docs/` and the releases are written by each publish, so changes made here directly are overwritten.
+
+## License
+
+The published templates and catalog are licensed under the Apache License, Version 2.0 (SPDX: `Apache-2.0`). The full text is in [`LICENSE`](https://github.com/rubrical-works/idpf-templates/blob/main/LICENSE).
