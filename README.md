@@ -18,24 +18,23 @@ This repository holds only the published releases. Templates are authored, valid
 | `saas` | saas | An Astro front end over a Flask API and PostgreSQL, deployed to Vercel |
 | `static-site` | static-site | A static Astro site deployed to Vercel |
 
-The `tcat.json.gz` of the newest release is the authoritative list, with each template's version.
+The `tcat-bundle.json.gz` of the newest release is the authoritative list, with each template's version.
 
 ## Release assets
 
-Every release carries:
+Every release carries one asset:
 
 | Asset | What it is |
 |---|---|
-| `tcat.json.gz` | The template catalog (TCAT): one entry per template, with its display name, description, version and the name and SHA-256 of its package |
-| `tmpl-<id>-<version>.json.gz` | One template package (TMPL) per template: its manifest and every file it writes into a new project |
+| `tcat-bundle.json.gz` | The template catalog (TCAT) with every template's package (TMPL) inline: one entry per template, with its display name, description, version and the manifest and every file it writes into a new project |
 
-Both are gzip-compressed JSON. The release notes list what changed in that release.
+It is gzip-compressed JSON. The release notes list what changed in that release.
 
 ## How Praxis Hub Manager uses them
 
 1. PHM reads the **newest release**: the highest semver version among releases that are not drafts.
-2. It checks whether its cached catalog is current. If the release tag is unchanged, nothing is downloaded. Otherwise it downloads `tcat.json.gz` and compares its `contentHash` with the cached one.
-3. When you choose a template, PHM downloads the TMPL asset the catalog names and checks its SHA-256 against the catalog entry. It then writes the template's files into the new project. A template is used whole or not at all.
+2. It checks whether its cached catalog is current. If the release tag is unchanged, nothing is downloaded. Otherwise it downloads `tcat-bundle.json.gz` and compares its `contentHash` with the cached one.
+3. When you choose a template, PHM writes the template's files from the bundle's entry into the new project. A template is used whole or not at all.
 
 The full contract is in [`docs/catalog-format.md`](https://github.com/rubrical-works/idpf-templates/blob/main/docs/catalog-format.md), including the formats, freshness rules and the error codes a consumer reports. The template package format is in [`docs/template-format.md`](https://github.com/rubrical-works/idpf-templates/blob/main/docs/template-format.md).
 
