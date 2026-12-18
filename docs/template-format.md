@@ -88,8 +88,7 @@ Every question belongs to one of five axes:
 | `default` | no | The value pre-selected when the question is asked. A question may have none |
 | `when` | no | The condition under which the question is shown |
 | `fallback` | with `when` | The value the question takes when its condition hides it. For an `enum` question it must be one of `options` |
-| `hostToolRoot` | no | Marks the `Host` axis's tool root question, the first question about the developer's machine. It must sit on the `Host` axis and must not declare a `default`: only the user's machine can answer it |
-| `hostKey` | no | `Host` questions only: the key the selected host setup skill reads this answer under. The answers file records the answer at `host.<skill>.<hostKey>`, so the skill does not ask again |
+| `hostKey` | no | `Host` questions only: the key the selected host setup skill reads this answer under. The answers file records the answer at `host.<skill>.<hostKey>`, so the skill does not ask again. It must not name a folder or file (a key ending in `Root`, `Dir`, `Directory`, `Path` or `Folder`): a template never asks for an absolute path, see [No absolute paths](#no-absolute-paths) |
 
 `when` has two fields. Exactly one of the first two is set:
 
@@ -115,6 +114,10 @@ Some rules involve more than one question, so the schema alone cannot check them
 - a condition naming a question that is not declared;
 - two questions with the same id;
 - a condition cycle.
+
+### No absolute paths
+
+A template never asks for, requires or contains an absolute path. The validator (rule `absolute-path`) fails a template when a `Host` question's `hostKey` names a folder or file, or when a `fixture.json` answer or a question `default` is a drive-letter, UNC or POSIX-rooted path. It names the template and the question. Files under `files/` are not scanned. The host setup skill chooses and checks the tool root when it installs, so the template carries no path.
 
 ## Derived values
 
